@@ -12,5 +12,5 @@ RUN git clone --depth 1 https://github.com/Lightricks/ComfyUI-LTXVideo.git /comf
     && ls /comfyui/custom_nodes/ComfyUI-LTXVideo/iclora.py
 
 # Network volume ek klasor eslemeleri (LTX latent upscaler + text_encoders/diffusion_models alias)
-RUN printf '\nwetro_extra:\n  base_path: /runpod-volume\n  latent_upscale_models: models/latent_upscale_models/\n  text_encoders: models/clip/\n  diffusion_models: models/unet/\n' >> /comfyui/extra_model_paths.yaml \
+RUN printf '\nwetro_extra:\n  base_path: /runpod-volume\n  latent_upscale_models: models/latent_upscale_models/\n  text_encoders: models/clip/\n  diffusion_models: models/unet/\n  audio_encoders: models/audio_encoders/\n  model_patches: models/model_patches/\n' >> /comfyui/extra_model_paths.yaml \
     && cat /comfyui/extra_model_paths.yaml
